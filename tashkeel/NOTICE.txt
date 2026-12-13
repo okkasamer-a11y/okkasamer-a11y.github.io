@@ -1,0 +1,5 @@
+Arabic diacritization model: Ichkil v0.3.0
+Author: Maaouia BenHamed
+License: MIT
+Source: https://huggingface.co/ichkil/ichkil
+Model checksum (SHA-256): 9779e1aca89cebc77a9b92037b7d700c422cdf6c3774d4883f4652f641f3f705

@@ -1,0 +1,4 @@
+Arabic OCR language data: ara.traineddata from tesseract-ocr/tessdata_best
+License: Apache-2.0
+Source: https://github.com/tesseract-ocr/tessdata_best
+SHA-256: AB9D157D8E38CA00E7E39C7D5363A5239E053F5B0DBDB3167DDE9D8124335896
