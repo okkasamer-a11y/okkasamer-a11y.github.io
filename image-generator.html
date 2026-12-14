@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f7f5" />
+    <meta name="image-api-base" content="https://muallim-pro-image-generator.muallimpro.workers.dev" />
     <title>مولّد الصور بالذكاء الاصطناعي</title>
     <style>
       :root {
@@ -55,7 +56,7 @@
             <option value="1024x1536">طولية — 1024 × 1536</option>
             <option value="1536x1024">عرضية — 1536 × 1024</option>
           </select>
-          <p class="privacy">سيُرسل الوصف إلى MyMemory لترجمته عند الحاجة، ثم إلى Cloudflare Workers AI لتوليد الصورة. لا تضع معلومات شخصية أو حساسة. تعمل هذه الصفحة عبر موقع البرنامج المنشور على Cloudflare Worker، وتخضع لحصة الحساب اليومية وحدّ الطلبات.</p>
+          <p class="privacy">سيُرسل الوصف إلى MyMemory لترجمته عند الحاجة، ثم إلى Cloudflare Worker لتوليد الصورة. لا تضع معلومات شخصية أو حساسة. يخضع التوليد لحصة Cloudflare اليومية وحدّ الطلبات.</p>
           <div class="actions">
             <button id="generate" type="submit"><span id="spinner" class="spinner" aria-hidden="true" hidden></span><span id="generate-label">توليد الصورة</span></button>
             <a id="download" class="download" href="#" aria-disabled="true" hidden>تحميل الصورة</a>
@@ -80,6 +81,7 @@
       const preview = document.getElementById("preview");
       const resultImage = document.getElementById("result-image");
       const download = document.getElementById("download");
+      const imageApiBase = document.querySelector('meta[name="image-api-base"]').content.trim().replace(/\/$/, "");
       let activeImageUrl = "";
 
       function setBusy(busy, message) {
@@ -133,7 +135,7 @@
             translated.hidden = false;
           }
           const [width, height] = dimensionsInput.value.split("x").map(Number);
-          const response = await fetch("/api/generate-image", {
+          const response = await fetch(`${imageApiBase}/api/generate-image`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ prompt: englishPrompt, width, height }),
